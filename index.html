@@ -101,6 +101,37 @@
     color:var(--ink-soft); opacity:.75;
   }
 
+  /* ===== Intro / preface ===== */
+  .intro{
+    max-width: 720px;
+    margin: 40px auto 8px;
+    padding: 28px 32px 26px;
+    background: rgba(255,253,247,.55);
+    border-top: 1px solid var(--rule-soft);
+    border-bottom: 1px solid var(--rule-soft);
+    color: var(--ink);
+    font-size: 1.04rem;
+    line-height: 1.72;
+  }
+  .intro p{ margin: 0 0 1em; }
+  .intro p:last-child{ margin-bottom: 0; }
+  .intro p:first-of-type::first-letter{
+    font-family:"Cormorant Garamond",serif;
+    float:left;
+    font-size: 3.4rem;
+    line-height: .85;
+    padding: 6px 10px 0 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .intro .valour{
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  @media (max-width:560px){
+    .intro{ padding: 22px 18px; font-size: 1rem; }
+  }
+
   /* ===== Controls ===== */
   .controls{
     margin: 36px auto 18px;
@@ -430,6 +461,16 @@
     </p>
   </header>
 
+  <section class="intro" aria-label="About the memorial">
+    <p>The war memorial in this church names twelve men from this and the surrounding villages who gave their lives in the First World War. The memorial in the village names a further four who gave their lives in the Second World War.</p>
+
+    <p>Between them they served in the Army, Canadian Army, Royal Navy, Royal Naval Air Service and Royal Air Force. Their ages ranged from 20 to 31 — most in their early twenties. They are buried or commemorated in the United Kingdom, France, Belgium, Italy, and Singapore.</p>
+
+    <p>Unusually, this memorial also names 108 men and women who served and returned home. <span class="valour">These include three awards for valour: Sergeant H. Plowman — Military Medal; Private Henry Skilbeck — Military Medal; Lieutenant Trevor Twentyman — Military Cross.</span> Despite being listed here, Henry Skilbeck did not return home: after the armistice he lost his life in the continuing conflict in Mesopotamia (Iraq) on 26 May 1919, aged 33, and is commemorated in Baghdad.</p>
+
+    <p>One family was doubly affected by these losses. Alderman Twentyman was the last Lord of the Manor of Kirby Misperton. His elder son Denzil and his son-in-law Wilfred Halliwell died at the Somme within three months of one another — each had been married for less than a year. His younger son Trevor survived, having been awarded the Military Cross.</p>
+  </section>
+
   <div class="controls" role="search">
     <label class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -576,7 +617,7 @@
     "regiment": null,
     "date": null,
     "burial": null,
-    "notes": "Awarded Military Cross for conscpicuous gallantry and devotion to duty. Married in September 1926  to Miss Dorothy Ann Brown. Died June 1936 in Bridlington. Family lived at Kirby Misperton Hall, Pickering. Was a motor engineer owning a garage in Bridlington."
+    "notes": "Awarded the Military Cross 'for conspicuous gallantry and devotion to duty. When a shell set fire to a gun-pit and exploded some ammunition, he ran to the pit and commenced putting out the fire with handfuls of wet mud. The battery was under fire at the time, and his action saved a quantity of ammunition and prevented the destruction of the gun.' Younger son of Alderman J. R. Twentyman of Kirby Misperton Hall, the last Lord of the Manor — his elder brother Denzil and brother-in-law Wilfred Halliwell both fell at the Somme within three months of one another. Married Miss Dorothy Ann Brown in September 1926. Died June 1936 in Bridlington, where he was a motor engineer and owner of a garage."
   },
   {
     "category": "Served",
