@@ -1,1738 +1,2066 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Kirby Misperton War Memorial</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --paper:#f4ede0;
-    --paper-deep:#ece2cf;
-    --ink:#2b2620;
-    --ink-soft:#544c41;
-    --rule:#b6a37e;
-    --rule-soft:#d6c8aa;
-    --accent:#7a1f1f;       /* poppy / oxblood */
-    --accent-soft:#a14040;
-    --laurel:#3d4a2a;
-    --shadow: 0 1px 0 rgba(0,0,0,.04), 0 12px 30px -18px rgba(60,40,15,.25);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:"EB Garamond","Cormorant Garamond",Georgia,serif;
-    color:var(--ink);
-    background:
-      radial-gradient(ellipse at top, rgba(255,255,255,.4), transparent 60%),
-      radial-gradient(ellipse at bottom, rgba(120,80,30,.06), transparent 60%),
-      var(--paper);
-    background-attachment: fixed;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  /* subtle paper grain */
-  body::before{
-    content:"";
-    position:fixed; inset:0; pointer-events:none; z-index:0;
-    background-image:
-      radial-gradient(rgba(80,55,20,.06) 1px, transparent 1px),
-      radial-gradient(rgba(80,55,20,.04) 1px, transparent 1px);
-    background-size: 3px 3px, 7px 7px;
-    background-position: 0 0, 1px 1px;
-    mix-blend-mode:multiply;
-    opacity:.6;
-  }
-  .wrap{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:48px 28px 80px}
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Kirby Misperton War Memorial</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --paper: #f4ede0;
+                --paper-deep: #ece2cf;
+                --ink: #2b2620;
+                --ink-soft: #544c41;
+                --rule: #b6a37e;
+                --rule-soft: #d6c8aa;
+                --accent: #7a1f1f; /* poppy / oxblood */
+                --accent-soft: #a14040;
+                --laurel: #3d4a2a;
+                --shadow:
+                    0 1px 0 rgba(0, 0, 0, 0.04),
+                    0 12px 30px -18px rgba(60, 40, 15, 0.25);
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                font-family:
+                    "EB Garamond", "Cormorant Garamond", Georgia, serif;
+                color: var(--ink);
+                background:
+                    radial-gradient(
+                        ellipse at top,
+                        rgba(255, 255, 255, 0.4),
+                        transparent 60%
+                    ),
+                    radial-gradient(
+                        ellipse at bottom,
+                        rgba(120, 80, 30, 0.06),
+                        transparent 60%
+                    ),
+                    var(--paper);
+                background-attachment: fixed;
+                line-height: 1.55;
+                -webkit-font-smoothing: antialiased;
+                text-rendering: optimizeLegibility;
+            }
+            /* subtle paper grain */
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                pointer-events: none;
+                z-index: 0;
+                background-image:
+                    radial-gradient(
+                        rgba(80, 55, 20, 0.06) 1px,
+                        transparent 1px
+                    ),
+                    radial-gradient(rgba(80, 55, 20, 0.04) 1px, transparent 1px);
+                background-size:
+                    3px 3px,
+                    7px 7px;
+                background-position:
+                    0 0,
+                    1px 1px;
+                mix-blend-mode: multiply;
+                opacity: 0.6;
+            }
+            .wrap {
+                position: relative;
+                z-index: 1;
+                max-width: 1080px;
+                margin: 0 auto;
+                padding: 48px 28px 80px;
+            }
 
-  /* ===== Header ===== */
-  header{ text-align:center; padding:24px 0 8px; }
-  .crest{
-    width:96px; height:96px; margin:0 auto 16px;
-    display:flex; align-items:center; justify-content:center;
-    filter: drop-shadow(0 6px 14px rgba(80,20,20,.18));
-  }
-  .crest svg{ width:100%; height:100%; }
-  .eyebrow{
-    font-family:"Cormorant Garamond",serif;
-    letter-spacing:.42em;
-    text-transform:uppercase;
-    font-size:.78rem;
-    color:var(--ink-soft);
-    margin-bottom:6px;
-  }
-  h1{
-    font-family:"Cormorant Garamond",serif;
-    font-weight:600;
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
-    margin:.1em 0 .15em;
-    letter-spacing:.01em;
-    line-height:1.05;
-  }
-  .place{
-    font-style:italic;
-    color:var(--ink-soft);
-    font-size:1.15rem;
-  }
-  .ornament{
-    display:flex; align-items:center; gap:14px;
-    justify-content:center;
-    margin:22px auto 8px;
-    color:var(--rule);
-  }
-  .ornament .line{ height:1px; width:80px; background:currentColor; }
-  .ornament svg{ width:18px; height:18px; }
+            /* ===== Header ===== */
+            header {
+                text-align: center;
+                padding: 24px 0 8px;
+            }
+            .crest {
+                width: 96px;
+                height: 96px;
+                margin: 0 auto 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                filter: drop-shadow(0 6px 14px rgba(80, 20, 20, 0.18));
+            }
+            .crest svg {
+                width: 100%;
+                height: 100%;
+            }
+            .eyebrow {
+                font-family: "Cormorant Garamond", serif;
+                letter-spacing: 0.42em;
+                text-transform: uppercase;
+                font-size: 0.78rem;
+                color: var(--ink-soft);
+                margin-bottom: 6px;
+            }
+            h1 {
+                font-family: "Cormorant Garamond", serif;
+                font-weight: 600;
+                font-size: clamp(2.2rem, 5vw, 3.6rem);
+                margin: 0.1em 0 0.15em;
+                letter-spacing: 0.01em;
+                line-height: 1.05;
+            }
+            .place {
+                font-style: italic;
+                color: var(--ink-soft);
+                font-size: 1.15rem;
+            }
+            .ornament {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                justify-content: center;
+                margin: 22px auto 8px;
+                color: var(--rule);
+            }
+            .ornament .line {
+                height: 1px;
+                width: 80px;
+                background: currentColor;
+            }
+            .ornament svg {
+                width: 18px;
+                height: 18px;
+            }
 
-  .epitaph{
-    text-align:center;
-    font-style:italic;
-    color:var(--ink-soft);
-    max-width:640px;
-    margin: 18px auto 6px;
-    font-size:1.08rem;
-  }
-  .epitaph .attr{
-    display:block; margin-top:6px;
-    font-style:normal; font-size:.82rem;
-    letter-spacing:.18em; text-transform:uppercase;
-    color:var(--ink-soft); opacity:.75;
-  }
+            .epitaph {
+                text-align: center;
+                font-style: italic;
+                color: var(--ink-soft);
+                max-width: 640px;
+                margin: 18px auto 6px;
+                font-size: 1.08rem;
+            }
+            .epitaph .attr {
+                display: block;
+                margin-top: 6px;
+                font-style: normal;
+                font-size: 0.82rem;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                color: var(--ink-soft);
+                opacity: 0.75;
+            }
 
-  /* ===== Intro / preface ===== */
-  .intro{
-    max-width: 720px;
-    margin: 40px auto 8px;
-    padding: 28px 32px 26px;
-    background: rgba(255,253,247,.55);
-    border-top: 1px solid var(--rule-soft);
-    border-bottom: 1px solid var(--rule-soft);
-    color: var(--ink);
-    font-size: 1.04rem;
-    line-height: 1.72;
-  }
-  .intro p{ margin: 0 0 1em; }
-  .intro p:last-child{ margin-bottom: 0; }
-  .intro p:first-of-type::first-letter{
-    font-family:"Cormorant Garamond",serif;
-    float:left;
-    font-size: 3.4rem;
-    line-height: .85;
-    padding: 6px 10px 0 0;
-    color: var(--accent);
-    font-weight: 600;
-  }
-  .intro .valour{
-    font-style: italic;
-    color: var(--ink-soft);
-  }
-  @media (max-width:560px){
-    .intro{ padding: 22px 18px; font-size: 1rem; }
-  }
+            /* ===== Intro / preface ===== */
+            .intro {
+                max-width: 720px;
+                margin: 40px auto 8px;
+                padding: 28px 32px 26px;
+                background: rgba(255, 253, 247, 0.55);
+                border-top: 1px solid var(--rule-soft);
+                border-bottom: 1px solid var(--rule-soft);
+                color: var(--ink);
+                font-size: 1.04rem;
+                line-height: 1.72;
+            }
+            .intro p {
+                margin: 0 0 1em;
+            }
+            .intro p:last-child {
+                margin-bottom: 0;
+            }
+            .intro p:first-of-type::first-letter {
+                font-family: "Cormorant Garamond", serif;
+                float: left;
+                font-size: 3.4rem;
+                line-height: 0.85;
+                padding: 6px 10px 0 0;
+                color: var(--accent);
+                font-weight: 600;
+            }
+            .intro .valour {
+                font-style: italic;
+                color: var(--ink-soft);
+            }
+            @media (max-width: 560px) {
+                .intro {
+                    padding: 22px 18px;
+                    font-size: 1rem;
+                }
+            }
 
-  /* ===== Controls ===== */
-  .controls{
-    margin: 36px auto 18px;
-    display:flex; flex-direction:column; gap:14px;
-    align-items:stretch;
-  }
-  .search{
-    position:relative;
-    margin:0 auto;
-    width:min(560px, 100%);
-  }
-  .search input{
-    width:100%;
-    padding:14px 18px 14px 46px;
-    font: inherit;
-    font-size:1.05rem;
-    color:var(--ink);
-    background:rgba(255,253,247,.7);
-    border:1px solid var(--rule-soft);
-    border-radius:2px;
-    outline:none;
-    box-shadow: var(--shadow);
-    transition: border-color .15s, background .15s;
-  }
-  .search input:focus{
-    border-color: var(--accent-soft);
-    background:#fffdf6;
-  }
-  .search svg{
-    position:absolute; left:16px; top:50%; transform:translateY(-50%);
-    width:18px; height:18px; color:var(--ink-soft); opacity:.7;
-  }
-  .filters{
-    display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
-  }
-  .chip{
-    appearance:none; cursor:pointer;
-    font: inherit; font-size:.92rem;
-    letter-spacing:.08em; text-transform:uppercase;
-    color:var(--ink-soft);
-    background:transparent;
-    border:1px solid var(--rule-soft);
-    padding:7px 14px;
-    border-radius:999px;
-    transition: all .15s ease;
-  }
-  .chip:hover{ color:var(--ink); border-color:var(--rule); }
-  .chip.active{
-    background:var(--ink);
-    border-color:var(--ink);
-    color:var(--paper);
-  }
-  .chip .count{
-    margin-left:6px; opacity:.7;
-    font-feature-settings:"tnum";
-  }
+            /* ===== Controls ===== */
+            .controls {
+                margin: 36px auto 18px;
+                display: flex;
+                flex-direction: column;
+                gap: 14px;
+                align-items: stretch;
+            }
+            .search {
+                position: relative;
+                margin: 0 auto;
+                width: min(560px, 100%);
+            }
+            .search input {
+                width: 100%;
+                padding: 14px 18px 14px 46px;
+                font: inherit;
+                font-size: 1.05rem;
+                color: var(--ink);
+                background: rgba(255, 253, 247, 0.7);
+                border: 1px solid var(--rule-soft);
+                border-radius: 2px;
+                outline: none;
+                box-shadow: var(--shadow);
+                transition:
+                    border-color 0.15s,
+                    background 0.15s;
+            }
+            .search input:focus {
+                border-color: var(--accent-soft);
+                background: #fffdf6;
+            }
+            .search svg {
+                position: absolute;
+                left: 16px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 18px;
+                height: 18px;
+                color: var(--ink-soft);
+                opacity: 0.7;
+            }
+            .filters {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                justify-content: center;
+            }
+            .chip {
+                appearance: none;
+                cursor: pointer;
+                font: inherit;
+                font-size: 0.92rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--ink-soft);
+                background: transparent;
+                border: 1px solid var(--rule-soft);
+                padding: 7px 14px;
+                border-radius: 999px;
+                transition: all 0.15s ease;
+            }
+            .chip:hover {
+                color: var(--ink);
+                border-color: var(--rule);
+            }
+            .chip.active {
+                background: var(--ink);
+                border-color: var(--ink);
+                color: var(--paper);
+            }
+            .chip .count {
+                margin-left: 6px;
+                opacity: 0.7;
+                font-feature-settings: "tnum";
+            }
 
-  .meta{
-    text-align:center;
-    color:var(--ink-soft);
-    font-size:.92rem;
-    font-style:italic;
-    margin-top:6px;
-    min-height:1.4em;
-  }
+            .meta {
+                text-align: center;
+                color: var(--ink-soft);
+                font-size: 0.92rem;
+                font-style: italic;
+                margin-top: 6px;
+                min-height: 1.4em;
+            }
 
-  /* ===== Sections ===== */
-  section.group{
-    margin: 44px 0 0;
-  }
-  .group-head{
-    display:flex; align-items:center; gap:18px;
-    margin: 8px 0 22px;
-  }
-  .group-head .line{ flex:1; height:1px; background:var(--rule-soft); }
-  .group-head h2{
-    margin:0; font-family:"Cormorant Garamond",serif;
-    font-weight:600; font-size: 1.55rem;
-    letter-spacing:.16em; text-transform:uppercase;
-    color:var(--ink);
-  }
-  .group.killed .group-head h2{ color:var(--accent); }
-  .group-head .count-badge{
-    font-size:.85rem; color:var(--ink-soft);
-    font-style:italic;
-  }
+            /* ===== Sections ===== */
+            section.group {
+                margin: 44px 0 0;
+            }
+            .group-head {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                margin: 8px 0 22px;
+            }
+            .group-head .line {
+                flex: 1;
+                height: 1px;
+                background: var(--rule-soft);
+            }
+            .group-head h2 {
+                margin: 0;
+                font-family: "Cormorant Garamond", serif;
+                font-weight: 600;
+                font-size: 1.55rem;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+                color: var(--ink);
+            }
+            .group.killed .group-head h2 {
+                color: var(--accent);
+            }
+            .group-head .count-badge {
+                font-size: 0.85rem;
+                color: var(--ink-soft);
+                font-style: italic;
+            }
 
-  /* ===== Cards (Killed) ===== */
-  .killed-grid{
-    display:grid;
-    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-    gap: 18px;
-  }
-  .card{
-    background: linear-gradient(180deg, #fffdf6 0%, #f9f1de 100%);
-    border:1px solid var(--rule-soft);
-    border-top:3px solid var(--accent);
-    padding: 22px 22px 20px;
-    box-shadow: var(--shadow);
-    border-radius:2px;
-    position:relative;
-    transition: transform .2s ease, box-shadow .2s ease;
-  }
-  .card:hover{
-    transform: translateY(-2px);
-    box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 22px 40px -22px rgba(60,40,15,.35);
-  }
-  .card .portrait{
-    margin: -8px -10px 14px;
-    display:flex; justify-content:center;
-  }
-  .card .portrait img{
-    width: 132px; height: 168px;
-    object-fit: cover;
-    object-position: center top;
-    border: 1px solid var(--rule);
-    padding: 4px;
-    background: #fffdf6;
-    box-shadow:
-      0 0 0 1px rgba(255,253,247,.6) inset,
-      0 6px 14px -8px rgba(40,20,5,.4);
-    filter: sepia(.18) contrast(1.02);
-  }
-  .card .name{
-    font-family:"Cormorant Garamond",serif;
-    font-weight:600; font-size:1.4rem;
-    line-height:1.15;
-    margin-bottom:4px;
-  }
-  .card.has-portrait{ text-align:center; }
-  .card.has-portrait .field, .card.has-portrait .notes{ text-align:left; }
-  .card .rank-line{
-    color:var(--ink-soft);
-    font-style:italic;
-    font-size:1rem;
-    margin-bottom:10px;
-  }
-  .card .field{
-    display:block;
-    font-size:.95rem;
-    margin: 8px 0;
-  }
-  .card .field .label{
-    display:block;
-    font-family:"Cormorant Garamond",serif;
-    font-size:.7rem;
-    letter-spacing:.22em;
-    text-transform:uppercase;
-    color:var(--ink-soft);
-    margin-bottom:2px;
-  }
-  .card .field .value{
-    color:var(--ink);
-    white-space:pre-line;
-  }
-  .card .notes{
-    margin-top:12px;
-    padding-top:12px;
-    border-top:1px dotted var(--rule-soft);
-    font-size:.95rem;
-    color:var(--ink);
-    font-style: italic;
-  }
-  .card .date{
-    color:var(--accent);
-    font-feature-settings:"tnum","onum";
-  }
+            /* ===== Cards (Killed) ===== */
+            .killed-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+                gap: 18px;
+            }
+            .card {
+                background: linear-gradient(180deg, #fffdf6 0%, #f9f1de 100%);
+                border: 1px solid var(--rule-soft);
+                border-top: 3px solid var(--accent);
+                padding: 22px 22px 20px;
+                box-shadow: var(--shadow);
+                border-radius: 2px;
+                position: relative;
+                transition:
+                    transform 0.2s ease,
+                    box-shadow 0.2s ease;
+            }
+            .card:hover {
+                transform: translateY(-2px);
+                box-shadow:
+                    0 1px 0 rgba(0, 0, 0, 0.04),
+                    0 22px 40px -22px rgba(60, 40, 15, 0.35);
+            }
+            .card .portrait {
+                margin: -8px -10px 14px;
+                display: flex;
+                justify-content: center;
+            }
+            .card .portrait img {
+                width: 132px;
+                height: 168px;
+                object-fit: cover;
+                object-position: center top;
+                border: 1px solid var(--rule);
+                padding: 4px;
+                background: #fffdf6;
+                box-shadow:
+                    0 0 0 1px rgba(255, 253, 247, 0.6) inset,
+                    0 6px 14px -8px rgba(40, 20, 5, 0.4);
+                filter: sepia(0.18) contrast(1.02);
+            }
+            .card .name {
+                font-family: "Cormorant Garamond", serif;
+                font-weight: 600;
+                font-size: 1.4rem;
+                line-height: 1.15;
+                margin-bottom: 4px;
+            }
+            .card.has-portrait {
+                text-align: center;
+            }
+            .card.has-portrait .field,
+            .card.has-portrait .notes {
+                text-align: left;
+            }
+            .card .rank-line {
+                color: var(--ink-soft);
+                font-style: italic;
+                font-size: 1rem;
+                margin-bottom: 10px;
+            }
+            .card .field {
+                display: block;
+                font-size: 0.95rem;
+                margin: 8px 0;
+            }
+            .card .field .label {
+                display: block;
+                font-family: "Cormorant Garamond", serif;
+                font-size: 0.7rem;
+                letter-spacing: 0.22em;
+                text-transform: uppercase;
+                color: var(--ink-soft);
+                margin-bottom: 2px;
+            }
+            .card .field .value {
+                color: var(--ink);
+                white-space: pre-line;
+            }
+            .card .notes {
+                margin-top: 12px;
+                padding-top: 12px;
+                border-top: 1px dotted var(--rule-soft);
+                font-size: 0.95rem;
+                color: var(--ink);
+                font-style: italic;
+            }
+            .card .date {
+                color: var(--accent);
+                font-feature-settings: "tnum", "onum";
+            }
 
-  /* ===== Roll list (Served / Sea / Nurses) ===== */
-  .roll{
-    display:grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 6px 28px;
-    background: rgba(255,253,247,.5);
-    border:1px solid var(--rule-soft);
-    padding: 22px 26px;
-    border-radius:2px;
-    box-shadow: var(--shadow);
-  }
-  .roll .entry{
-    padding: 8px 0;
-    border-bottom: 1px dotted var(--rule-soft);
-    display:flex; flex-direction:column; gap:2px;
-  }
-  .roll .entry:last-child,
-  .roll .entry.no-rule{ border-bottom: none; }
-  .roll .entry .name{
-    font-family:"Cormorant Garamond",serif;
-    font-size:1.15rem; font-weight:500;
-    line-height:1.2;
-  }
-  .roll .entry .rank{
-    font-style:italic;
-    font-size:.9rem;
-    color:var(--ink-soft);
-  }
-  .roll .entry.has-notes{
-    cursor:pointer;
-  }
-  .roll .entry.has-notes .name::after{
-    content:"  ·  more";
-    font-style:italic; font-weight:400;
-    font-size:.78rem; color:var(--accent-soft);
-    letter-spacing:.06em;
-  }
-  .roll .entry .notes{
-    display:none;
-    margin-top:6px;
-    padding:8px 10px;
-    background: rgba(122,31,31,.05);
-    border-left:2px solid var(--accent-soft);
-    font-size:.92rem;
-    font-style:italic;
-    color:var(--ink-soft);
-  }
-  .roll .entry.open .notes{ display:block; }
+            /* ===== Roll list (Served / Sea / Nurses) ===== */
+            .roll {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                gap: 6px 28px;
+                background: rgba(255, 253, 247, 0.5);
+                border: 1px solid var(--rule-soft);
+                padding: 22px 26px;
+                border-radius: 2px;
+                box-shadow: var(--shadow);
+            }
+            .roll .entry {
+                padding: 8px 0;
+                border-bottom: 1px dotted var(--rule-soft);
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+            .roll .entry:last-child,
+            .roll .entry.no-rule {
+                border-bottom: none;
+            }
+            .roll .entry .name {
+                font-family: "Cormorant Garamond", serif;
+                font-size: 1.15rem;
+                font-weight: 500;
+                line-height: 1.2;
+            }
+            .roll .entry .rank {
+                font-style: italic;
+                font-size: 0.9rem;
+                color: var(--ink-soft);
+            }
+            .roll .entry.has-notes {
+                cursor: pointer;
+            }
+            .roll .entry.has-notes .name::after {
+                content: "  ·  more";
+                font-style: italic;
+                font-weight: 400;
+                font-size: 0.78rem;
+                color: var(--accent-soft);
+                letter-spacing: 0.06em;
+            }
+            .roll .entry .notes {
+                display: none;
+                margin-top: 6px;
+                padding: 8px 10px;
+                background: rgba(122, 31, 31, 0.05);
+                border-left: 2px solid var(--accent-soft);
+                font-size: 0.92rem;
+                font-style: italic;
+                color: var(--ink-soft);
+            }
+            .roll .entry.open .notes {
+                display: block;
+            }
 
-  /* highlight matches */
-  mark{
-    background: rgba(220,180,80,.45);
-    color: inherit;
-    padding: 0 2px;
-    border-radius:2px;
-  }
+            /* highlight matches */
+            mark {
+                background: rgba(220, 180, 80, 0.45);
+                color: inherit;
+                padding: 0 2px;
+                border-radius: 2px;
+            }
 
-  .empty{
-    text-align:center;
-    color:var(--ink-soft);
-    font-style:italic;
-    padding: 60px 20px;
-  }
+            .empty {
+                text-align: center;
+                color: var(--ink-soft);
+                font-style: italic;
+                padding: 60px 20px;
+            }
 
-  footer{
-    margin-top:64px;
-    text-align:center;
-    color:var(--ink-soft);
-    font-size:.82rem;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-  }
-  footer .ornament{ margin-bottom:14px; }
+            footer {
+                margin-top: 64px;
+                text-align: center;
+                color: var(--ink-soft);
+                font-size: 0.82rem;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+            }
+            footer .ornament {
+                margin-bottom: 14px;
+            }
+            footer .acknowledgement {
+                margin-top: 28px;
+            }
+            footer .acknowledgement img {
+                max-width: 120px;
+                width: 100%;
+                height: auto;
+            }
 
-  @media (max-width:560px){
-    .wrap{padding:28px 16px 60px}
-    .roll{padding:14px 16px}
-    .killed-grid{grid-template-columns:1fr}
-  }
-  @media (prefers-reduced-motion: reduce){
-    *{transition:none !important}
-  }
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <header>
-    <div class="crest" aria-hidden="true">
-      <!-- Remembrance poppy: 4 crinkled corn-poppy petals, leaf, black centre -->
-      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <!-- Fan-shaped petal with wavy three-lobed top edge, base at origin, tip near y=-42 -->
-          <path id="petal"
-            d="M -9 -2
+            @media (max-width: 560px) {
+                .wrap {
+                    padding: 28px 16px 60px;
+                }
+                .roll {
+                    padding: 14px 16px;
+                }
+                .killed-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                * {
+                    transition: none !important;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="wrap">
+            <header>
+                <div class="crest" aria-hidden="true">
+                    <!-- Remembrance poppy: 4 crinkled corn-poppy petals, leaf, black centre -->
+                    <svg
+                        viewBox="0 0 120 120"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <defs>
+                            <!-- Fan-shaped petal with wavy three-lobed top edge, base at origin, tip near y=-42 -->
+                            <path
+                                id="petal"
+                                d="M -9 -2
                C -28 -6, -36 -22, -30 -36
                C -25 -44, -17 -45, -13 -39
                C -9 -43, -4 -45, 0 -41
                C 4 -45, 9 -43, 13 -39
                C 17 -45, 25 -44, 30 -36
                C 36 -22, 28 -6, 9 -2
-               Z"/>
-        </defs>
+               Z"
+                            />
+                        </defs>
 
-        <g transform="translate(60 64)">
-          <!-- Leaf tucked behind, lower-left -->
-          <path d="M -14 14
+                        <g transform="translate(60 64)">
+                            <!-- Leaf tucked behind, lower-left -->
+                            <path
+                                d="M -14 14
                    C -32 18, -40 34, -32 46
                    C -18 44, -10 30, -10 16 Z"
-                fill="#4a6a2c"/>
-          <path d="M -30 42 L -14 20"
-                stroke="#27391a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                                fill="#4a6a2c"
+                            />
+                            <path
+                                d="M -30 42 L -14 20"
+                                stroke="#27391a"
+                                stroke-width="1.1"
+                                fill="none"
+                                stroke-linecap="round"
+                            />
 
-          <!-- 4 petals in X arrangement -->
-          <g fill="#c8242a">
-            <use href="#petal" transform="rotate(-45)"/>
-            <use href="#petal" transform="rotate(45)"/>
-            <use href="#petal" transform="rotate(-135)"/>
-            <use href="#petal" transform="rotate(135)"/>
-          </g>
+                            <!-- 4 petals in X arrangement -->
+                            <g fill="#c8242a">
+                                <use href="#petal" transform="rotate(-45)" />
+                                <use href="#petal" transform="rotate(45)" />
+                                <use href="#petal" transform="rotate(-135)" />
+                                <use href="#petal" transform="rotate(135)" />
+                            </g>
 
-          <!-- Crease shading along petal centres -->
-          <g stroke="#7a1818" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.6">
-            <line x1="0" y1="0" x2="-20" y2="-20"/>
-            <line x1="0" y1="0" x2="20" y2="-20"/>
-            <line x1="0" y1="0" x2="-20" y2="20"/>
-            <line x1="0" y1="0" x2="20" y2="20"/>
-          </g>
+                            <!-- Crease shading along petal centres -->
+                            <g
+                                stroke="#7a1818"
+                                stroke-width="1.4"
+                                fill="none"
+                                stroke-linecap="round"
+                                opacity="0.6"
+                            >
+                                <line x1="0" y1="0" x2="-20" y2="-20" />
+                                <line x1="0" y1="0" x2="20" y2="-20" />
+                                <line x1="0" y1="0" x2="-20" y2="20" />
+                                <line x1="0" y1="0" x2="20" y2="20" />
+                            </g>
 
-          <!-- Black centre with stamen flecks -->
-          <circle r="8.5" fill="#0e0a08"/>
-          <g fill="#2c1a12">
-            <circle cx="0" cy="-5" r="1"/>
-            <circle cx="4.5" cy="-2.5" r="1"/>
-            <circle cx="4.5" cy="2.5" r="1"/>
-            <circle cx="0" cy="5" r="1"/>
-            <circle cx="-4.5" cy="2.5" r="1"/>
-            <circle cx="-4.5" cy="-2.5" r="1"/>
-          </g>
-        </g>
-      </svg>
-    </div>
-    <div class="eyebrow">In Memoriam</div>
-    <h1>Kirby Misperton War Memorial</h1>
-    <div class="place">St Laurence's Church · North Yorkshire</div>
+                            <!-- Black centre with stamen flecks -->
+                            <circle r="8.5" fill="#0e0a08" />
+                            <g fill="#2c1a12">
+                                <circle cx="0" cy="-5" r="1" />
+                                <circle cx="4.5" cy="-2.5" r="1" />
+                                <circle cx="4.5" cy="2.5" r="1" />
+                                <circle cx="0" cy="5" r="1" />
+                                <circle cx="-4.5" cy="2.5" r="1" />
+                                <circle cx="-4.5" cy="-2.5" r="1" />
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <div class="eyebrow">In Memoriam</div>
+                <h1>Kirby Misperton War Memorial</h1>
+                <div class="place">St Laurence's Church · North Yorkshire</div>
 
-    <div class="ornament" aria-hidden="true">
-      <span class="line"></span>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L13.5 9.5 L21 11 L13.5 12.5 L12 20 L10.5 12.5 L3 11 L10.5 9.5 Z"/></svg>
-      <span class="line"></span>
-    </div>
+                <div class="ornament" aria-hidden="true">
+                    <span class="line"></span>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2 L13.5 9.5 L21 11 L13.5 12.5 L12 20 L10.5 12.5 L3 11 L10.5 9.5 Z"
+                        />
+                    </svg>
+                    <span class="line"></span>
+                </div>
 
-    <p class="epitaph">
-      "They shall grow not old, as we that are left grow old:<br>
-      Age shall not weary them, nor the years condemn.<br>
-      At the going down of the sun and in the morning<br>
-      We will remember them."
-      <span class="attr">— Laurence Binyon, For the Fallen</span>
-    </p>
-  </header>
+                <p class="epitaph">
+                    "They shall grow not old, as we that are left grow old:<br />
+                    Age shall not weary them, nor the years condemn.<br />
+                    At the going down of the sun and in the morning<br />
+                    We will remember them."
+                    <span class="attr">— Laurence Binyon, For the Fallen</span>
+                </p>
+            </header>
 
-  <section class="intro" aria-label="About the memorial">
-    <p>The war memorial in this church names twelve men from this and the surrounding villages who gave their lives in the First World War. The memorial in the village names a further four who gave their lives in the Second World War.</p>
+            <section class="intro" aria-label="About the memorial">
+                <p>
+                    The war memorial in this church names twelve men from this
+                    and the surrounding villages who gave their lives in the
+                    First World War. The memorial in the village names a further
+                    four who gave their lives in the Second World War.
+                </p>
 
-    <p>Between them they served in the Army, Canadian Army, Royal Navy, Royal Naval Air Service and Royal Air Force. Their ages ranged from 20 to 31 — most in their early twenties. They are buried or commemorated in the United Kingdom, France, Belgium, Italy, and Singapore.</p>
+                <p>
+                    Between them they served in the Army, Canadian Army, Royal
+                    Navy, Royal Naval Air Service and Royal Air Force. Their
+                    ages ranged from 20 to 31 — most in their early twenties.
+                    They are buried or commemorated in the United Kingdom,
+                    France, Belgium, Italy, and Singapore.
+                </p>
 
-    <p>Unusually, this memorial also names 108 men and women who served and returned home. <span class="valour">These include three awards for valour: Sergeant H. Plowman — Military Medal; Private Henry Skilbeck — Military Medal; Lieutenant Trevor Twentyman — Military Cross.</span> Despite being listed here, Henry Skilbeck did not return home: after the armistice he lost his life in the continuing conflict in Mesopotamia (Iraq) on 26 May 1919, aged 33, and is commemorated in Baghdad.</p>
+                <p>
+                    Unusually, this memorial also names 108 men and women who
+                    served and returned home.
+                    <span class="valour"
+                        >These include three awards for valour: Sergeant H.
+                        Plowman — Military Medal; Private Henry Skilbeck —
+                        Military Medal; Lieutenant Trevor Twentyman — Military
+                        Cross.</span
+                    >
+                    Despite being listed here, Henry Skilbeck did not return
+                    home: after the armistice he lost his life in the continuing
+                    conflict in Mesopotamia (Iraq) on 26 May 1919, aged 33, and
+                    is commemorated in Baghdad.
+                </p>
 
-    <p>One family was doubly affected by these losses. Alderman Twentyman was the last Lord of the Manor of Kirby Misperton. His elder son Denzil and his son-in-law Wilfred Halliwell died at the Somme within three months of one another — each had been married for less than a year. His younger son Trevor survived, having been awarded the Military Cross.</p>
-  </section>
+                <p>
+                    One family was doubly affected by these losses. Alderman
+                    Twentyman was the last Lord of the Manor of Kirby Misperton.
+                    His elder son Denzil and his son-in-law Wilfred Halliwell
+                    died at the Somme within three months of one another — each
+                    had been married for less than a year. His younger son
+                    Trevor survived, having been awarded the Military Cross.
+                </p>
+            </section>
 
-  <div class="controls" role="search">
-    <label class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" autocomplete="off" placeholder="Search by name, regiment, place…" aria-label="Search the memorial" />
-    </label>
-    <div class="filters" id="filters" role="tablist"></div>
-    <div class="meta" id="meta"></div>
-  </div>
+            <div class="controls" role="search">
+                <label class="search">
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" />
+                    </svg>
+                    <input
+                        id="q"
+                        type="search"
+                        autocomplete="off"
+                        placeholder="Search by name, regiment, place…"
+                        aria-label="Search the memorial"
+                    />
+                </label>
+                <div class="filters" id="filters" role="tablist"></div>
+                <div class="meta" id="meta"></div>
+            </div>
 
-  <main id="results"></main>
+            <main id="results"></main>
 
-  <footer>
-    <div class="ornament" aria-hidden="true">
-      <span class="line"></span>
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L13.5 9.5 L21 11 L13.5 12.5 L12 20 L10.5 12.5 L3 11 L10.5 9.5 Z"/></svg>
-      <span class="line"></span>
-    </div>
-    Lest we forget
-  </footer>
-</div>
+            <footer>
+                <div class="ornament" aria-hidden="true">
+                    <span class="line"></span>
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 2 L13.5 9.5 L21 11 L13.5 12.5 L12 20 L10.5 12.5 L3 11 L10.5 9.5 Z"
+                        />
+                    </svg>
+                    <span class="line"></span>
+                </div>
+                Lest we forget
+                <div class="acknowledgement">
+                    <img
+                        src="TNLHF_Acknowledgement_Stamp.png"
+                        alt="Made possible with Heritage Fund — thanks to National Lottery players"
+                    />
+                </div>
+            </footer>
+        </div>
 
-<script id="memorial-data" type="application/json">[
-  {
-    "category": "Killed",
-    "name": "Twentyman, Denzil Clive Tate",
-    "rank": "Capt.",
-    "regiment": "York and Lancaster Regiment\n\n10th Bn.",
-    "date": "1916-07-01T00:00:00",
-    "burial": "GORDON DUMP CEMETERY, OVILLERS-LA BOISSELLE\n\nII. Q. 4.\n\nFrance",
-    "notes": "Elder son of Alderman J. R. Twentyman, J.P., of Kirby-Misperton Hall, Yorkshire; husband of Sybil Twentyman, of Kirby-Misperton Hall. Educated at Bromsgrove; B.A. Cambridge."
-  },
-  {
-    "category": "Killed",
-    "name": "Halliwell, Wilfred",
-    "rank": "Sec. Lt.",
-    "regiment": "Yorkshire Regiment, 9th Bn",
-    "date": "1916-09-21T00:00:00",
-    "burial": "DERNANCOURT COMMUNAL CEMETERY EXTENSION\n\nII. A. 39.\n\nFrance",
-    "notes": "Eldest son of Robert Halliwell, married to Verna Ada Esme Halliwell (nee Twentyman)"
-  },
-  {
-    "category": "Killed",
-    "name": "Rose, Harold",
-    "rank": "Flt Lieut.",
-    "regiment": "Royal Naval Air Service 3rd Wing",
-    "date": "1915-11-26T00:00:00",
-    "burial": "LANCASHIRE LANDING CEMETERY K. 47. Turkey (including Gallipoli)",
-    "notes": "Killed in flying incident."
-  },
-  {
-    "category": "Killed",
-    "name": "Barker, H.",
-    "rank": "Pte.",
-    "regiment": "Yorkshire Regiment, 9th Bn",
-    "date": "1917-01-09T00:00:00",
-    "burial": "HAZEBROUCK COMMUNAL CEMETERY\n\nI. C. 6.\n\nFrance",
-    "notes": null
-  },
-  {
-    "category": "Killed",
-    "name": "Barker, Norris",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": "Son of William and Lily Barker, brother of Dora and grandson of Sarah Duck"
-  },
-  {
-    "category": "Killed",
-    "name": "Dobson, Fred",
-    "rank": "Pte.",
-    "regiment": "King's Royal Rifle Corps, 21st Bn.",
-    "date": "1917-08-05T00:00:00",
-    "burial": "YPRES (MENIN GATE) MEMORIAL, Panel 53. Belgium",
-    "notes": "Son of Mr and Mrs Henry Dobson, Glebe Farm KM"
-  },
-  {
-    "category": "Killed",
-    "name": "Douglas, Ernest",
-    "rank": "Pte.",
-    "regiment": "Yorkshire Regiment 5th Bn.",
-    "date": "1916-07-06T00:00:00",
-    "burial": "LA LAITERIE MILITARY CEMETERY VII. D. 18. Belgium",
-    "notes": "Son of Frederick and Isobel Douglas of Pickering, b1896, d age 20"
-  },
-  {
-    "category": "Killed",
-    "name": "Foxton, James",
-    "rank": "Pte.",
-    "regiment": "Yorkshire Regiment 1st/5th Bn",
-    "date": "1916-03-02T00:00:00",
-    "burial": "MAPLE COPSE CEMETRY Sp. Mem E.7 Belgium",
-    "notes": "Son of James and Ann Foxton of Kirby Misperton La, Pickering - 'A rifle grenade fell very close to him, and his death was quite instantaneous. He was a very good conscientious soldier who always very willingly did his duty' In camp with the Territorials at the outbreak of war and went to Franco in April last. He was wounded by a rifle bullet through the knee in May, sent home to recover, and returned to the front last August' Died aged 21. Three sisters - Rhoda, Mabel and Mary living with parents James and Ann on Kirby Miseperton Lane, Pickering."
-  },
-  {
-    "category": "Killed",
-    "name": "Holtby, Reginald",
-    "rank": "Pte.",
-    "regiment": "Coldstream Guards 1st Bn.",
-    "date": "1915-03-12T00:00:00",
-    "burial": "LE TOURET MILITARY CEMETERY, RICHEBOURG-L'AVOUE II. F. 7. France",
-    "notes": null
-  },
-  {
-    "category": "Killed",
-    "name": "Inman, Edwin.T",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Killed",
-    "name": "Jefferson, George.R.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Killed",
-    "name": "Marshall, W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Maclagan, David Whiteside",
-    "rank": "Capt.",
-    "regiment": "RAMC",
-    "date": null,
-    "burial": null,
-    "notes": "(in clerical directory) Served as a chaplain in RAMC 1915-1919, C. of Kirby Misperton 1915-1919, Scarborough 1920-1922"
-  },
-  {
-    "category": "Served",
-    "name": "Twentyman, Trevor Vivien Sinclair",
-    "rank": "Lt. M C",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": "Awarded the Military Cross 'for conspicuous gallantry and devotion to duty. When a shell set fire to a gun-pit and exploded some ammunition, he ran to the pit and commenced putting out the fire with handfuls of wet mud. The battery was under fire at the time, and his action saved a quantity of ammunition and prevented the destruction of the gun.' Younger son of Alderman J. R. Twentyman of Kirby Misperton Hall, the last Lord of the Manor — his elder brother Denzil and brother-in-law Wilfred Halliwell both fell at the Somme within three months of one another. Married Miss Dorothy Ann Brown in September 1926. Died June 1936 in Bridlington, where he was a motor engineer and owner of a garage."
-  },
-  {
-    "category": "Served",
-    "name": "Holtby, W.",
-    "rank": "Sgt. Maj.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Scoby, W.H.",
-    "rank": "S Sgt.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Crisp, W.",
-    "rank": "Sgt.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Foxton, J.",
-    "rank": "Sgt.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Mortimer, Ernest H",
-    "rank": "Sgt.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": "Born 1893, son of George and Elizabeth Mortimer living in Kirby Misperton at the time of the 1911 census. In 1939, having survived the war, he lived at 30 Eastgate in Pickering with wife Marjorie and son, Ernest."
-  },
-  {
-    "category": "Served",
-    "name": "Plowman, H.",
-    "rank": "Sgt. MM",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Bogg, G.W.",
-    "rank": "Cpl.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "England, S.",
-    "rank": "Cpl.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Grayson, F.E.",
-    "rank": "Cpl.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Maude, E.L.",
-    "rank": "Cpl.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Thackray, T.",
-    "rank": "Cpl.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Wilson, R.G",
-    "rank": "L/Cpl.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Bayes, A.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Bayes, F.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Billingham, A.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Birdsall, T.C.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Bogg, G.W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Bowes, G.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Bowes, T.R.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": "Thomas R Bowes, born 1886. Having suvived the war, he resides in Pickering with wife Rose and two sons - Harold and John - a farmer"
-  },
-  {
-    "category": "Served",
-    "name": "Brown, D.",
-    "rank": "Gnr.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Bulmer, S.C.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Bulmer, T.W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Burnett, C.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Clark, F.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Clark, S.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Clark, T.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Craxford, H.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Davison, R.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Dawson, L.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Denny, A",
-    "rank": "Dr.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Dixon, J.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Dobson, A.",
-    "rank": "S Smth",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Dobson, H.L.",
-    "rank": "Cpl.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Dobson, J.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Dobson, W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Dudding, J.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Dutton, J.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": "John Dutton, in 1939 living on Kirby Misperton Lane with wife Prudence anf daughter Jane. John was born in 1886, making him 28 when WWI broke out."
-  },
-  {
-    "category": "Served",
-    "name": "England, A.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Fletcher, G.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Fletcher, H.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Foxton, J.W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Foxton, L. J.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Gamble, J.W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Gamble, W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Gladwell, H",
-    "rank": "Dr.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Goforth, W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Grayson, J.B.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Hardwick, G.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Hardwick, S.J.",
-    "rank": "Spr.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Harper, C.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Holtby, R.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Howe, F.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Humble, B",
-    "rank": "Dr.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Humphrey, E.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Inman, William J",
-    "rank": "Gnr.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": "In 1939, living in Low Grundon, Thornton Dale with wife Betsy, son Edwin. Noted as a farmer."
-  },
-  {
-    "category": "Served",
-    "name": "Johnson, A.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Lownsborough, W.T.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Magson, G.W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Marshall, A.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Marshall, T.W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Maude, B.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Metcalfe, G.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Nellist, J.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Pickering, A.",
-    "rank": "Dr.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Robson, F.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Savage, G.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Savage, J.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Simpson, H.J",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Simpson, J",
-    "rank": "S Smith",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Skaife, H.",
-    "rank": "Dr.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Skelton, J.R.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Skilbeck, H",
-    "rank": "Pte. MM",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Smith, A.R.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Smith, J.R.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Thackray, E.R.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Thackray, F.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Thackray, H",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Thackray, W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Trowsdale, J.W.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Ward, D.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Ward, F.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Ward, F.T.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "West, A.R.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "West, J.H.",
-    "rank": "Gnr.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Wind, H.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Wood, C.P",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Wood, K.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Wood, T.M.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Served",
-    "name": "Wood, W.E.",
-    "rank": "Pte.",
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "On Sea",
-    "name": "England, A",
-    "rank": null,
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "On Sea",
-    "name": "Lee, S.",
-    "rank": null,
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "On Sea",
-    "name": "Smith, G.R.",
-    "rank": null,
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Nurses",
-    "name": "Bowman, A.",
-    "rank": null,
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  },
-  {
-    "category": "Nurses",
-    "name": "Wood, M.M",
-    "rank": null,
-    "regiment": null,
-    "date": null,
-    "burial": null,
-    "notes": null
-  }
-]</script>
-<script>
-(function(){
-  const RAW = JSON.parse(document.getElementById('memorial-data').textContent);
+        <script id="memorial-data" type="application/json">
+            [
+                {
+                    "category": "Killed",
+                    "name": "Twentyman, Denzil Clive Tate",
+                    "rank": "Capt.",
+                    "regiment": "York and Lancaster Regiment\n\n10th Bn.",
+                    "date": "1916-07-01T00:00:00",
+                    "burial": "GORDON DUMP CEMETERY, OVILLERS-LA BOISSELLE\n\nII. Q. 4.\n\nFrance",
+                    "notes": "Elder son of Alderman J. R. Twentyman, J.P., of Kirby-Misperton Hall, Yorkshire; husband of Sybil Twentyman, of Kirby-Misperton Hall. Educated at Bromsgrove; B.A. Cambridge."
+                },
+                {
+                    "category": "Killed",
+                    "name": "Halliwell, Wilfred",
+                    "rank": "Sec. Lt.",
+                    "regiment": "Yorkshire Regiment, 9th Bn",
+                    "date": "1916-09-21T00:00:00",
+                    "burial": "DERNANCOURT COMMUNAL CEMETERY EXTENSION\n\nII. A. 39.\n\nFrance",
+                    "notes": "Eldest son of Robert Halliwell, married to Verna Ada Esme Halliwell (nee Twentyman)"
+                },
+                {
+                    "category": "Killed",
+                    "name": "Rose, Harold",
+                    "rank": "Flt Lieut.",
+                    "regiment": "Royal Naval Air Service 3rd Wing",
+                    "date": "1915-11-26T00:00:00",
+                    "burial": "LANCASHIRE LANDING CEMETERY K. 47. Turkey (including Gallipoli)",
+                    "notes": "Killed in flying incident."
+                },
+                {
+                    "category": "Killed",
+                    "name": "Barker, H.",
+                    "rank": "Pte.",
+                    "regiment": "Yorkshire Regiment, 9th Bn",
+                    "date": "1917-01-09T00:00:00",
+                    "burial": "HAZEBROUCK COMMUNAL CEMETERY\n\nI. C. 6.\n\nFrance",
+                    "notes": null
+                },
+                {
+                    "category": "Killed",
+                    "name": "Barker, Norris",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": "Son of William and Lily Barker, brother of Dora and grandson of Sarah Duck"
+                },
+                {
+                    "category": "Killed",
+                    "name": "Dobson, Fred",
+                    "rank": "Pte.",
+                    "regiment": "King's Royal Rifle Corps, 21st Bn.",
+                    "date": "1917-08-05T00:00:00",
+                    "burial": "YPRES (MENIN GATE) MEMORIAL, Panel 53. Belgium",
+                    "notes": "Son of Mr and Mrs Henry Dobson, Glebe Farm KM"
+                },
+                {
+                    "category": "Killed",
+                    "name": "Douglas, Ernest",
+                    "rank": "Pte.",
+                    "regiment": "Yorkshire Regiment 5th Bn.",
+                    "date": "1916-07-06T00:00:00",
+                    "burial": "LA LAITERIE MILITARY CEMETERY VII. D. 18. Belgium",
+                    "notes": "Son of Frederick and Isobel Douglas of Pickering, b1896, d age 20"
+                },
+                {
+                    "category": "Killed",
+                    "name": "Foxton, James",
+                    "rank": "Pte.",
+                    "regiment": "Yorkshire Regiment 1st/5th Bn",
+                    "date": "1916-03-02T00:00:00",
+                    "burial": "MAPLE COPSE CEMETRY Sp. Mem E.7 Belgium",
+                    "notes": "Son of James and Ann Foxton of Kirby Misperton La, Pickering - 'A rifle grenade fell very close to him, and his death was quite instantaneous. He was a very good conscientious soldier who always very willingly did his duty' In camp with the Territorials at the outbreak of war and went to Franco in April last. He was wounded by a rifle bullet through the knee in May, sent home to recover, and returned to the front last August' Died aged 21. Three sisters - Rhoda, Mabel and Mary living with parents James and Ann on Kirby Miseperton Lane, Pickering."
+                },
+                {
+                    "category": "Killed",
+                    "name": "Holtby, Reginald",
+                    "rank": "Pte.",
+                    "regiment": "Coldstream Guards 1st Bn.",
+                    "date": "1915-03-12T00:00:00",
+                    "burial": "LE TOURET MILITARY CEMETERY, RICHEBOURG-L'AVOUE II. F. 7. France",
+                    "notes": null
+                },
+                {
+                    "category": "Killed",
+                    "name": "Inman, Edwin.T",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Killed",
+                    "name": "Jefferson, George.R.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Killed",
+                    "name": "Marshall, W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Maclagan, David Whiteside",
+                    "rank": "Capt.",
+                    "regiment": "RAMC",
+                    "date": null,
+                    "burial": null,
+                    "notes": "(in clerical directory) Served as a chaplain in RAMC 1915-1919, C. of Kirby Misperton 1915-1919, Scarborough 1920-1922"
+                },
+                {
+                    "category": "Served",
+                    "name": "Twentyman, Trevor Vivien Sinclair",
+                    "rank": "Lt. M C",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": "Awarded the Military Cross 'for conspicuous gallantry and devotion to duty. When a shell set fire to a gun-pit and exploded some ammunition, he ran to the pit and commenced putting out the fire with handfuls of wet mud. The battery was under fire at the time, and his action saved a quantity of ammunition and prevented the destruction of the gun.' Younger son of Alderman J. R. Twentyman of Kirby Misperton Hall, the last Lord of the Manor — his elder brother Denzil and brother-in-law Wilfred Halliwell both fell at the Somme within three months of one another. Married Miss Dorothy Ann Brown in September 1926. Died June 1936 in Bridlington, where he was a motor engineer and owner of a garage."
+                },
+                {
+                    "category": "Served",
+                    "name": "Holtby, W.",
+                    "rank": "Sgt. Maj.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Scoby, W.H.",
+                    "rank": "S Sgt.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Crisp, W.",
+                    "rank": "Sgt.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Foxton, J.",
+                    "rank": "Sgt.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Mortimer, Ernest H",
+                    "rank": "Sgt.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": "Born 1893, son of George and Elizabeth Mortimer living in Kirby Misperton at the time of the 1911 census. In 1939, having survived the war, he lived at 30 Eastgate in Pickering with wife Marjorie and son, Ernest."
+                },
+                {
+                    "category": "Served",
+                    "name": "Plowman, H.",
+                    "rank": "Sgt. MM",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Bogg, G.W.",
+                    "rank": "Cpl.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "England, S.",
+                    "rank": "Cpl.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Grayson, F.E.",
+                    "rank": "Cpl.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Maude, E.L.",
+                    "rank": "Cpl.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Thackray, T.",
+                    "rank": "Cpl.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Wilson, R.G",
+                    "rank": "L/Cpl.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Bayes, A.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Bayes, F.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Billingham, A.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Birdsall, T.C.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Bogg, G.W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Bowes, G.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Bowes, T.R.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": "Thomas R Bowes, born 1886. Having suvived the war, he resides in Pickering with wife Rose and two sons - Harold and John - a farmer"
+                },
+                {
+                    "category": "Served",
+                    "name": "Brown, D.",
+                    "rank": "Gnr.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Bulmer, S.C.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Bulmer, T.W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Burnett, C.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Clark, F.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Clark, S.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Clark, T.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Craxford, H.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Davison, R.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Dawson, L.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Denny, A",
+                    "rank": "Dr.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Dixon, J.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Dobson, A.",
+                    "rank": "S Smth",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Dobson, H.L.",
+                    "rank": "Cpl.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Dobson, J.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Dobson, W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Dudding, J.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Dutton, J.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": "John Dutton, in 1939 living on Kirby Misperton Lane with wife Prudence anf daughter Jane. John was born in 1886, making him 28 when WWI broke out."
+                },
+                {
+                    "category": "Served",
+                    "name": "England, A.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Fletcher, G.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Fletcher, H.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Foxton, J.W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Foxton, L. J.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Gamble, J.W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Gamble, W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Gladwell, H",
+                    "rank": "Dr.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Goforth, W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Grayson, J.B.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Hardwick, G.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Hardwick, S.J.",
+                    "rank": "Spr.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Harper, C.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Holtby, R.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Howe, F.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Humble, B",
+                    "rank": "Dr.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Humphrey, E.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Inman, William J",
+                    "rank": "Gnr.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": "In 1939, living in Low Grundon, Thornton Dale with wife Betsy, son Edwin. Noted as a farmer."
+                },
+                {
+                    "category": "Served",
+                    "name": "Johnson, A.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Lownsborough, W.T.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Magson, G.W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Marshall, A.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Marshall, T.W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Maude, B.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Metcalfe, G.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Nellist, J.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Pickering, A.",
+                    "rank": "Dr.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Robson, F.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Savage, G.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Savage, J.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Simpson, H.J",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Simpson, J",
+                    "rank": "S Smith",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Skaife, H.",
+                    "rank": "Dr.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Skelton, J.R.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Skilbeck, H",
+                    "rank": "Pte. MM",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Smith, A.R.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Smith, J.R.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Thackray, E.R.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Thackray, F.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Thackray, H",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Thackray, W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Trowsdale, J.W.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Ward, D.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Ward, F.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Ward, F.T.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "West, A.R.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "West, J.H.",
+                    "rank": "Gnr.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Wind, H.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Wood, C.P",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Wood, K.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Wood, T.M.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Served",
+                    "name": "Wood, W.E.",
+                    "rank": "Pte.",
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "On Sea",
+                    "name": "England, A",
+                    "rank": null,
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "On Sea",
+                    "name": "Lee, S.",
+                    "rank": null,
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "On Sea",
+                    "name": "Smith, G.R.",
+                    "rank": null,
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Nurses",
+                    "name": "Bowman, A.",
+                    "rank": null,
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                },
+                {
+                    "category": "Nurses",
+                    "name": "Wood, M.M",
+                    "rank": null,
+                    "regiment": null,
+                    "date": null,
+                    "burial": null,
+                    "notes": null
+                }
+            ]
+        </script>
+        <script>
+            (function () {
+                const RAW = JSON.parse(
+                    document.getElementById("memorial-data").textContent,
+                );
 
-  // "On Sea" and "Nurses" are folded into "Served" so they appear together on the roll.
-  const CATEGORY_ORDER = ['Killed', 'Served'];
-  const CATEGORY_LABEL = {
-    'Killed':  'Killed in Action',
-    'Served':  'Served & Returned'
-  };
-  const CATEGORY_REMAP = { 'On Sea': 'Served', 'Nurses': 'Served' };
+                // "On Sea" and "Nurses" are folded into "Served" so they appear together on the roll.
+                const CATEGORY_ORDER = ["Killed", "Served"];
+                const CATEGORY_LABEL = {
+                    Killed: "Killed in Action",
+                    Served: "Served & Returned",
+                };
+                const CATEGORY_REMAP = { "On Sea": "Served", Nurses: "Served" };
 
-  // Photographs of the fallen. Keys match the spreadsheet "Name" exactly.
-  const PHOTOS = {
-    'Twentyman, Denzil Clive Tate': 'Captain Denzil Clive Tate Twentyman.jpg',
-    'Rose, Harold':                  'JH Rose.jpg',
-    'Foxton, James':                 'J Foxton Deceased.jpg'
-  };
+                // Photographs of the fallen. Keys match the spreadsheet "Name" exactly.
+                const PHOTOS = {
+                    "Twentyman, Denzil Clive Tate":
+                        "Captain Denzil Clive Tate Twentyman.jpg",
+                    "Rose, Harold": "JH Rose.jpg",
+                    "Foxton, James": "J Foxton Deceased.jpg",
+                };
 
-  // Rank ordering for sensible sort within "Served"
-  const RANK_ORDER = [
-    'Capt.','Lt. M C','Lt.','Sec. Lt.','Flt Lieut.',
-    'Sgt. Maj.','S Sgt.','Sgt. MM','Sgt.',
-    'Cpl.','L/Cpl.',
-    'Spr.','Gnr.','Dr.','S Smth','S Smith',
-    'Pte. MM','Pte.'
-  ];
-  function rankIndex(r){
-    if(!r) return 999;
-    const i = RANK_ORDER.indexOf(r);
-    return i === -1 ? 500 : i;
-  }
-  function surname(name){
-    if(!name) return '';
-    return name.split(',')[0].trim().toLowerCase();
-  }
+                // Rank ordering for sensible sort within "Served"
+                const RANK_ORDER = [
+                    "Capt.",
+                    "Lt. M C",
+                    "Lt.",
+                    "Sec. Lt.",
+                    "Flt Lieut.",
+                    "Sgt. Maj.",
+                    "S Sgt.",
+                    "Sgt. MM",
+                    "Sgt.",
+                    "Cpl.",
+                    "L/Cpl.",
+                    "Spr.",
+                    "Gnr.",
+                    "Dr.",
+                    "S Smth",
+                    "S Smith",
+                    "Pte. MM",
+                    "Pte.",
+                ];
+                function rankIndex(r) {
+                    if (!r) return 999;
+                    const i = RANK_ORDER.indexOf(r);
+                    return i === -1 ? 500 : i;
+                }
+                function surname(name) {
+                    if (!name) return "";
+                    return name.split(",")[0].trim().toLowerCase();
+                }
 
-  function formatDate(iso){
-    if(!iso) return null;
-    const d = new Date(iso);
-    if(isNaN(d)) return iso;
-    const months = ['January','February','March','April','May','June',
-      'July','August','September','October','November','December'];
-    return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
-  }
+                function formatDate(iso) {
+                    if (!iso) return null;
+                    const d = new Date(iso);
+                    if (isNaN(d)) return iso;
+                    const months = [
+                        "January",
+                        "February",
+                        "March",
+                        "April",
+                        "May",
+                        "June",
+                        "July",
+                        "August",
+                        "September",
+                        "October",
+                        "November",
+                        "December",
+                    ];
+                    return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+                }
 
-  // Tidy multi-line strings (collapse triple newlines, trim)
-  function tidy(s){
-    if(!s) return s;
-    return s.replace(/\r\n/g,'\n').replace(/\n{2,}/g,'\n').trim();
-  }
+                // Tidy multi-line strings (collapse triple newlines, trim)
+                function tidy(s) {
+                    if (!s) return s;
+                    return s
+                        .replace(/\r\n/g, "\n")
+                        .replace(/\n{2,}/g, "\n")
+                        .trim();
+                }
 
-  // Pre-process records
-  const RECORDS = RAW.map((r, i) => ({
-    id: i,
-    category: CATEGORY_REMAP[r.category] || r.category,
-    originalCategory: r.category,
-    photo: PHOTOS[r.name] || null,
-    name: r.name,
-    rank: r.rank,
-    regiment: tidy(r.regiment),
-    dateRaw: r.date,
-    dateFormatted: formatDate(r.date),
-    burial: tidy(r.burial),
-    notes: tidy(r.notes),
-    _haystack: [r.name, r.rank, r.regiment, r.burial, r.notes, formatDate(r.date), r.category]
-                .filter(Boolean).join(' · ').toLowerCase()
-  }));
+                // Pre-process records
+                const RECORDS = RAW.map((r, i) => ({
+                    id: i,
+                    category: CATEGORY_REMAP[r.category] || r.category,
+                    originalCategory: r.category,
+                    photo: PHOTOS[r.name] || null,
+                    name: r.name,
+                    rank: r.rank,
+                    regiment: tidy(r.regiment),
+                    dateRaw: r.date,
+                    dateFormatted: formatDate(r.date),
+                    burial: tidy(r.burial),
+                    notes: tidy(r.notes),
+                    _haystack: [
+                        r.name,
+                        r.rank,
+                        r.regiment,
+                        r.burial,
+                        r.notes,
+                        formatDate(r.date),
+                        r.category,
+                    ]
+                        .filter(Boolean)
+                        .join(" · ")
+                        .toLowerCase(),
+                }));
 
-  // Counts per category
-  const COUNTS = RECORDS.reduce((acc,r)=>{ acc[r.category]=(acc[r.category]||0)+1; return acc; }, {});
-  COUNTS['All'] = RECORDS.length;
+                // Counts per category
+                const COUNTS = RECORDS.reduce((acc, r) => {
+                    acc[r.category] = (acc[r.category] || 0) + 1;
+                    return acc;
+                }, {});
+                COUNTS["All"] = RECORDS.length;
 
-  // ---------- State ----------
-  let activeCategory = 'All';
-  let query = '';
+                // ---------- State ----------
+                let activeCategory = "All";
+                let query = "";
 
-  // ---------- Filters UI ----------
-  const filtersEl = document.getElementById('filters');
-  function renderFilters(){
-    const cats = ['All', ...CATEGORY_ORDER.filter(c => COUNTS[c])];
-    filtersEl.innerHTML = '';
-    cats.forEach(c => {
-      const btn = document.createElement('button');
-      btn.className = 'chip' + (c === activeCategory ? ' active' : '');
-      btn.type = 'button';
-      btn.dataset.cat = c;
-      const label = c === 'All' ? 'All Names' : (CATEGORY_LABEL[c] || c);
-      btn.innerHTML = `${label}<span class="count">${COUNTS[c]||0}</span>`;
-      btn.addEventListener('click', ()=>{
-        activeCategory = c;
-        renderFilters();
-        render();
-      });
-      filtersEl.appendChild(btn);
-    });
-  }
+                // ---------- Filters UI ----------
+                const filtersEl = document.getElementById("filters");
+                function renderFilters() {
+                    const cats = [
+                        "All",
+                        ...CATEGORY_ORDER.filter((c) => COUNTS[c]),
+                    ];
+                    filtersEl.innerHTML = "";
+                    cats.forEach((c) => {
+                        const btn = document.createElement("button");
+                        btn.className =
+                            "chip" + (c === activeCategory ? " active" : "");
+                        btn.type = "button";
+                        btn.dataset.cat = c;
+                        const label =
+                            c === "All" ? "All Names" : CATEGORY_LABEL[c] || c;
+                        btn.innerHTML = `${label}<span class="count">${COUNTS[c] || 0}</span>`;
+                        btn.addEventListener("click", () => {
+                            activeCategory = c;
+                            renderFilters();
+                            render();
+                        });
+                        filtersEl.appendChild(btn);
+                    });
+                }
 
-  // ---------- Highlight ----------
-  function escHTML(s){
-    return String(s ?? '').replace(/[&<>"']/g, m => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-    }[m]));
-  }
-  function escRegex(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-  function highlight(text, q){
-    if(!text) return '';
-    const safe = escHTML(text);
-    if(!q) return safe;
-    const re = new RegExp('('+escRegex(q)+')','ig');
-    return safe.replace(re, '<mark>$1</mark>');
-  }
+                // ---------- Highlight ----------
+                function escHTML(s) {
+                    return String(s ?? "").replace(
+                        /[&<>"']/g,
+                        (m) =>
+                            ({
+                                "&": "&amp;",
+                                "<": "&lt;",
+                                ">": "&gt;",
+                                '"': "&quot;",
+                                "'": "&#39;",
+                            })[m],
+                    );
+                }
+                function escRegex(s) {
+                    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                }
+                function highlight(text, q) {
+                    if (!text) return "";
+                    const safe = escHTML(text);
+                    if (!q) return safe;
+                    const re = new RegExp("(" + escRegex(q) + ")", "ig");
+                    return safe.replace(re, "<mark>$1</mark>");
+                }
 
-  // ---------- Render ----------
-  const resultsEl = document.getElementById('results');
-  const metaEl = document.getElementById('meta');
+                // ---------- Render ----------
+                const resultsEl = document.getElementById("results");
+                const metaEl = document.getElementById("meta");
 
-  function filtered(){
-    const q = query.trim().toLowerCase();
-    return RECORDS.filter(r => {
-      if(activeCategory !== 'All' && r.category !== activeCategory) return false;
-      if(q && !r._haystack.includes(q)) return false;
-      return true;
-    });
-  }
+                function filtered() {
+                    const q = query.trim().toLowerCase();
+                    return RECORDS.filter((r) => {
+                        if (
+                            activeCategory !== "All" &&
+                            r.category !== activeCategory
+                        )
+                            return false;
+                        if (q && !r._haystack.includes(q)) return false;
+                        return true;
+                    });
+                }
 
-  function renderKilledCard(r, q){
-    const rankRegiment = [r.rank, r.regiment ? r.regiment.replace(/\n/g,' · ') : null]
-      .filter(Boolean).join(' · ');
-    let burialBlock = '';
-    if(r.burial){
-      // burial often has location, plot, country separated by newlines
-      burialBlock = `
+                function renderKilledCard(r, q) {
+                    const rankRegiment = [
+                        r.rank,
+                        r.regiment ? r.regiment.replace(/\n/g, " · ") : null,
+                    ]
+                        .filter(Boolean)
+                        .join(" · ");
+                    let burialBlock = "";
+                    if (r.burial) {
+                        // burial often has location, plot, country separated by newlines
+                        burialBlock = `
         <div class="field">
           <span class="label">Resting Place</span>
           <span class="value">${highlight(r.burial, q)}</span>
         </div>`;
-    }
-    let dateBlock = '';
-    if(r.dateFormatted){
-      dateBlock = `
+                    }
+                    let dateBlock = "";
+                    if (r.dateFormatted) {
+                        dateBlock = `
         <div class="field">
           <span class="label">Fell</span>
           <span class="value date">${highlight(r.dateFormatted, q)}</span>
         </div>`;
-    }
-    let notesBlock = '';
-    if(r.notes){
-      notesBlock = `<div class="notes">${highlight(r.notes, q)}</div>`;
-    }
-    const portrait = r.photo
-      ? `<div class="portrait"><img src="${encodeURI(r.photo)}" alt="Portrait of ${escHTML(r.name)}" loading="lazy"/></div>`
-      : '';
-    return `
-      <article class="card${r.photo ? ' has-portrait' : ''}" data-id="${r.id}">
+                    }
+                    let notesBlock = "";
+                    if (r.notes) {
+                        notesBlock = `<div class="notes">${highlight(r.notes, q)}</div>`;
+                    }
+                    const portrait = r.photo
+                        ? `<div class="portrait"><img src="${encodeURI(r.photo)}" alt="Portrait of ${escHTML(r.name)}" loading="lazy"/></div>`
+                        : "";
+                    return `
+      <article class="card${r.photo ? " has-portrait" : ""}" data-id="${r.id}">
         ${portrait}
         <div class="name">${highlight(r.name, q)}</div>
-        ${rankRegiment ? `<div class="rank-line">${highlight(rankRegiment, q)}</div>` : ''}
+        ${rankRegiment ? `<div class="rank-line">${highlight(rankRegiment, q)}</div>` : ""}
         ${dateBlock}
         ${burialBlock}
         ${notesBlock}
       </article>`;
-  }
+                }
 
-  function renderRollEntry(r, q){
-    const hasNotes = !!(r.notes || r.regiment || r.burial || r.dateFormatted);
-    const detail = [
-      r.dateFormatted ? `<div><strong>${highlight(r.dateFormatted, q)}</strong></div>` : '',
-      r.regiment ? `<div>${highlight(r.regiment.replace(/\n/g,' · '), q)}</div>` : '',
-      r.burial ? `<div>${highlight(r.burial, q)}</div>` : '',
-      r.notes ? `<div>${highlight(r.notes, q)}</div>` : ''
-    ].filter(Boolean).join('');
-    return `
-      <div class="entry${hasNotes ? ' has-notes' : ''}" data-id="${r.id}">
+                function renderRollEntry(r, q) {
+                    const hasNotes = !!(
+                        r.notes ||
+                        r.regiment ||
+                        r.burial ||
+                        r.dateFormatted
+                    );
+                    const detail = [
+                        r.dateFormatted
+                            ? `<div><strong>${highlight(r.dateFormatted, q)}</strong></div>`
+                            : "",
+                        r.regiment
+                            ? `<div>${highlight(r.regiment.replace(/\n/g, " · "), q)}</div>`
+                            : "",
+                        r.burial ? `<div>${highlight(r.burial, q)}</div>` : "",
+                        r.notes ? `<div>${highlight(r.notes, q)}</div>` : "",
+                    ]
+                        .filter(Boolean)
+                        .join("");
+                    return `
+      <div class="entry${hasNotes ? " has-notes" : ""}" data-id="${r.id}">
         <span class="name">${highlight(r.name, q)}</span>
-        ${r.rank ? `<span class="rank">${highlight(r.rank, q)}</span>` : ''}
-        ${hasNotes ? `<div class="notes">${detail}</div>` : ''}
+        ${r.rank ? `<span class="rank">${highlight(r.rank, q)}</span>` : ""}
+        ${hasNotes ? `<div class="notes">${detail}</div>` : ""}
       </div>`;
-  }
+                }
 
-  function sortRecords(list){
-    return list.slice().sort((a,b)=>{
-      // Killed: by date if available, else by surname
-      if(a.category === 'Killed' && b.category === 'Killed'){
-        if(a.dateRaw && b.dateRaw) return new Date(a.dateRaw) - new Date(b.dateRaw);
-        if(a.dateRaw) return -1;
-        if(b.dateRaw) return 1;
-        return surname(a.name).localeCompare(surname(b.name));
-      }
-      // Served: by rank then surname
-      if(a.category === 'Served' && b.category === 'Served'){
-        const rd = rankIndex(a.rank) - rankIndex(b.rank);
-        if(rd !== 0) return rd;
-        return surname(a.name).localeCompare(surname(b.name));
-      }
-      // Default: alphabetical by surname
-      return surname(a.name).localeCompare(surname(b.name));
-    });
-  }
+                function sortRecords(list) {
+                    return list.slice().sort((a, b) => {
+                        // Killed: by date if available, else by surname
+                        if (
+                            a.category === "Killed" &&
+                            b.category === "Killed"
+                        ) {
+                            if (a.dateRaw && b.dateRaw)
+                                return (
+                                    new Date(a.dateRaw) - new Date(b.dateRaw)
+                                );
+                            if (a.dateRaw) return -1;
+                            if (b.dateRaw) return 1;
+                            return surname(a.name).localeCompare(
+                                surname(b.name),
+                            );
+                        }
+                        // Served: by rank then surname
+                        if (
+                            a.category === "Served" &&
+                            b.category === "Served"
+                        ) {
+                            const rd = rankIndex(a.rank) - rankIndex(b.rank);
+                            if (rd !== 0) return rd;
+                            return surname(a.name).localeCompare(
+                                surname(b.name),
+                            );
+                        }
+                        // Default: alphabetical by surname
+                        return surname(a.name).localeCompare(surname(b.name));
+                    });
+                }
 
-  function render(){
-    const list = filtered();
-    const q = query.trim().toLowerCase();
+                function render() {
+                    const list = filtered();
+                    const q = query.trim().toLowerCase();
 
-    // Update meta line
-    if(!list.length){
-      metaEl.textContent = query ? `No names match “${query}”.` : '';
-    } else if(query){
-      metaEl.textContent = `${list.length} of ${RECORDS.length} names matching “${query}”.`;
-    } else if(activeCategory !== 'All'){
-      metaEl.textContent = `${list.length} ${list.length === 1 ? 'name' : 'names'}.`;
-    } else {
-      metaEl.textContent = `${RECORDS.length} names recorded on the memorial.`;
-    }
+                    // Update meta line
+                    if (!list.length) {
+                        metaEl.textContent = query
+                            ? `No names match “${query}”.`
+                            : "";
+                    } else if (query) {
+                        metaEl.textContent = `${list.length} of ${RECORDS.length} names matching “${query}”.`;
+                    } else if (activeCategory !== "All") {
+                        metaEl.textContent = `${list.length} ${list.length === 1 ? "name" : "names"}.`;
+                    } else {
+                        metaEl.textContent = `${RECORDS.length} names recorded on the memorial.`;
+                    }
 
-    if(!list.length){
-      resultsEl.innerHTML = `<div class="empty">No names found. Try a different search.</div>`;
-      return;
-    }
+                    if (!list.length) {
+                        resultsEl.innerHTML = `<div class="empty">No names found. Try a different search.</div>`;
+                        return;
+                    }
 
-    // Group by category, in canonical order
-    const grouped = {};
-    list.forEach(r => {(grouped[r.category] = grouped[r.category] || []).push(r);});
-    const cats = CATEGORY_ORDER.filter(c => grouped[c] && grouped[c].length);
+                    // Group by category, in canonical order
+                    const grouped = {};
+                    list.forEach((r) => {
+                        (grouped[r.category] = grouped[r.category] || []).push(
+                            r,
+                        );
+                    });
+                    const cats = CATEGORY_ORDER.filter(
+                        (c) => grouped[c] && grouped[c].length,
+                    );
 
-    let html = '';
-    cats.forEach(cat => {
-      const sorted = sortRecords(grouped[cat]);
-      const isKilled = cat === 'Killed';
-      const heading = CATEGORY_LABEL[cat] || cat;
-      html += `
-        <section class="group ${isKilled ? 'killed' : ''}">
+                    let html = "";
+                    cats.forEach((cat) => {
+                        const sorted = sortRecords(grouped[cat]);
+                        const isKilled = cat === "Killed";
+                        const heading = CATEGORY_LABEL[cat] || cat;
+                        html += `
+        <section class="group ${isKilled ? "killed" : ""}">
           <div class="group-head">
             <h2>${heading}</h2>
-            <span class="count-badge">${sorted.length}${activeCategory==='All' && !q ? '' : ` of ${COUNTS[cat]}`}</span>
+            <span class="count-badge">${sorted.length}${activeCategory === "All" && !q ? "" : ` of ${COUNTS[cat]}`}</span>
             <span class="line"></span>
           </div>
-          ${ isKilled
-              ? `<div class="killed-grid">${sorted.map(r=>renderKilledCard(r,q)).join('')}</div>`
-              : `<div class="roll">${sorted.map(r=>renderRollEntry(r,q)).join('')}</div>`
+          ${
+              isKilled
+                  ? `<div class="killed-grid">${sorted.map((r) => renderKilledCard(r, q)).join("")}</div>`
+                  : `<div class="roll">${sorted.map((r) => renderRollEntry(r, q)).join("")}</div>`
           }
         </section>`;
-    });
-    resultsEl.innerHTML = html;
+                    });
+                    resultsEl.innerHTML = html;
 
-    // Wire expandable roll entries
-    resultsEl.querySelectorAll('.roll .entry.has-notes').forEach(el => {
-      el.addEventListener('click', () => el.classList.toggle('open'));
-    });
-  }
+                    // Wire expandable roll entries
+                    resultsEl
+                        .querySelectorAll(".roll .entry.has-notes")
+                        .forEach((el) => {
+                            el.addEventListener("click", () =>
+                                el.classList.toggle("open"),
+                            );
+                        });
+                }
 
-  // ---------- Wire search ----------
-  const qInput = document.getElementById('q');
-  let debounceTimer;
-  qInput.addEventListener('input', e => {
-    clearTimeout(debounceTimer);
-    const v = e.target.value;
-    debounceTimer = setTimeout(()=>{ query = v; render(); }, 80);
-  });
-  qInput.addEventListener('keydown', e => {
-    if(e.key === 'Escape'){ qInput.value = ''; query = ''; render(); }
-  });
+                // ---------- Wire search ----------
+                const qInput = document.getElementById("q");
+                let debounceTimer;
+                qInput.addEventListener("input", (e) => {
+                    clearTimeout(debounceTimer);
+                    const v = e.target.value;
+                    debounceTimer = setTimeout(() => {
+                        query = v;
+                        render();
+                    }, 80);
+                });
+                qInput.addEventListener("keydown", (e) => {
+                    if (e.key === "Escape") {
+                        qInput.value = "";
+                        query = "";
+                        render();
+                    }
+                });
 
-  // ---------- Init ----------
-  renderFilters();
-  render();
-})();
-</script>
-</body>
+                // ---------- Init ----------
+                renderFilters();
+                render();
+            })();
+        </script>
+    </body>
 </html>
