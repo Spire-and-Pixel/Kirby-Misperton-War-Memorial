@@ -640,8 +640,8 @@
                     served and returned home.
                     <span class="valour"
                         >These include three awards for valour: Sergeant H.
-                        Plowman — Military Medal; Private Charles Henry
-                        Skilbeck — Military Medal; Lieutenant Trevor Twentyman — Military
+                        Plowman — Military Medal; Private Charles Henry Skilbeck
+                        — Military Medal; Lieutenant Trevor Twentyman — Military
                         Cross.</span
                     >
                     Despite being listed here, Henry Skilbeck did not return
@@ -1384,7 +1384,7 @@
                 },
                 {
                     "category": "Served",
-                    "name": "Maude, B.",
+                    "name": "Maude, E.",
                     "rank": "Pte.",
                     "regiment": null,
                     "date": null,
@@ -1600,7 +1600,7 @@
                 },
                 {
                     "category": "Served",
-                    "name": "Wind, H.",
+                    "name": "Wing, H.",
                     "rank": "Pte.",
                     "regiment": null,
                     "date": null,
@@ -1964,7 +1964,9 @@
                     // Every section is ordered alphabetically by surname, then by
                     // full (first-name-first) display name as a tie-breaker.
                     return list.slice().sort((a, b) => {
-                        const s = surname(a.name).localeCompare(surname(b.name));
+                        const s = surname(a.name).localeCompare(
+                            surname(b.name),
+                        );
                         if (s !== 0) return s;
                         return a.display.localeCompare(b.display);
                     });
