@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --paper: #f4ede0;
+                --ink: #2b2620;
+                --ink-soft: #544c41;
+                --rule: #b6a37e;
+                --accent: #7a1f1f;
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+            html,
+            body {
+                width: 1200px;
+                height: 630px;
+                overflow: hidden;
+            }
+            body {
+                font-family: "EB Garamond", Georgia, serif;
+                color: var(--ink);
+                background:
+                    radial-gradient(
+                        ellipse at top,
+                        rgba(255, 255, 255, 0.5),
+                        transparent 60%
+                    ),
+                    radial-gradient(
+                        ellipse at bottom,
+                        rgba(120, 80, 30, 0.07),
+                        transparent 60%
+                    ),
+                    var(--paper);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .frame {
+                position: absolute;
+                inset: 34px;
+                border: 1px solid var(--rule);
+                box-shadow: inset 0 0 0 5px var(--paper),
+                    inset 0 0 0 6px rgba(122, 31, 31, 0.45);
+            }
+            .stack {
+                position: relative;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 0 80px;
+            }
+            .crest {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 18px;
+                filter: drop-shadow(0 8px 16px rgba(80, 20, 20, 0.18));
+            }
+            .crest svg {
+                width: 100%;
+                height: 100%;
+            }
+            .eyebrow {
+                font-family: "Cormorant Garamond", serif;
+                letter-spacing: 0.46em;
+                text-transform: uppercase;
+                font-size: 22px;
+                color: var(--ink-soft);
+                margin-bottom: 8px;
+                padding-left: 0.46em;
+            }
+            h1 {
+                font-family: "Cormorant Garamond", serif;
+                font-weight: 600;
+                font-size: 76px;
+                line-height: 1.04;
+                letter-spacing: 0.01em;
+            }
+            .place {
+                font-style: italic;
+                color: var(--ink-soft);
+                font-size: 30px;
+                margin-top: 10px;
+            }
+            .ornament {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                justify-content: center;
+                margin: 26px 0 14px;
+                color: var(--rule);
+            }
+            .ornament .line {
+                height: 1px;
+                width: 110px;
+                background: currentColor;
+            }
+            .ornament svg {
+                width: 22px;
+                height: 22px;
+            }
+            .lwf {
+                font-family: "Cormorant Garamond", serif;
+                text-transform: uppercase;
+                letter-spacing: 0.34em;
+                font-size: 24px;
+                color: var(--accent);
+                padding-left: 0.34em;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="frame"></div>
+        <div class="stack">
+            <div class="crest">
+                <svg viewBox="78 80 324 344" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 84 412 C 130 388 350 388 396 412 C 350 420 130 420 84 412 Z" fill="#111111"></path><path d="M 228 232 L 252 232 L 252 404 L 228 404 Z" fill="#111111"></path><path d="M 196 266 L 284 266 L 284 290 L 196 290 Z" fill="#111111"></path><g transform="translate(158,162) rotate(-22) scale(-0.6,0.6)"><path d="M -48 0 C -43 -6 -34 -8 -25 -6 C -14 -18 1 -32 16 -38 C 8 -24 1 -12 -4 -5 C 8 -3 24 1 48 9 C 27 7 13 6 3 8 C -9 10 -22 11 -31 8 C -39 6 -45 4 -48 0 Z" fill="#111111"></path><path d="M -35 -2 m -1.6 0 a 1.6 1.6 0 1 0 3.2 0 a 1.6 1.6 0 1 0 -3.2 0 Z" fill="#ffffff"></path></g><g transform="translate(232,108) rotate(-22) scale(-0.53,0.53)"><path d="M -48 0 C -43 -6 -34 -8 -25 -6 C -14 -18 1 -32 16 -38 C 8 -24 1 -12 -4 -5 C 8 -3 24 1 48 9 C 27 7 13 6 3 8 C -9 10 -22 11 -31 8 C -39 6 -45 4 -48 0 Z" fill="#111111"></path><path d="M -35 -2 m -1.6 0 a 1.6 1.6 0 1 0 3.2 0 a 1.6 1.6 0 1 0 -3.2 0 Z" fill="#ffffff"></path></g><g transform="translate(300,138) rotate(-22) scale(-0.45,0.45)"><path d="M -48 0 C -43 -6 -34 -8 -25 -6 C -14 -18 1 -32 16 -38 C 8 -24 1 -12 -4 -5 C 8 -3 24 1 48 9 C 27 7 13 6 3 8 C -9 10 -22 11 -31 8 C -39 6 -45 4 -48 0 Z" fill="#111111"></path><path d="M -35 -2 m -1.6 0 a 1.6 1.6 0 1 0 3.2 0 a 1.6 1.6 0 1 0 -3.2 0 Z" fill="#ffffff"></path></g>
+                </svg>
+            </div>
+            <div class="eyebrow">In Memoriam</div>
+            <h1>Kirby Misperton War Memorial</h1>
+            <div class="place">St Laurence's Church · North Yorkshire</div>
+            <div class="ornament">
+                <span class="line"></span>
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2 L13.5 9.5 L21 11 L13.5 12.5 L12 20 L10.5 12.5 L3 11 L10.5 9.5 Z" />
+                </svg>
+                <span class="line"></span>
+            </div>
+            <div class="lwf">Lest we forget</div>
+        </div>
+    </body>
+</html>
