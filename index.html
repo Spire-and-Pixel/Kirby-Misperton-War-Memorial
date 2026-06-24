@@ -430,7 +430,6 @@
                 color: var(--ink-soft);
                 font-size: 0.92rem;
                 font-style: italic;
-                margin-top: 6px;
                 min-height: 1.4em;
             }
 
@@ -448,6 +447,14 @@
                 flex: 1;
                 height: 1px;
                 background: var(--rule-soft);
+            }
+            .group-eyebrow {
+                font-family: "Cormorant Garamond", serif;
+                font-size: 0.78rem;
+                letter-spacing: 0.28em;
+                text-transform: uppercase;
+                color: var(--ink);
+                margin-bottom: 2px;
             }
             .group-head h3 {
                 margin: 0;
@@ -1879,8 +1886,8 @@
                 // "On Sea" and "Nurses" are folded into "Served" so they appear together on the roll.
                 const CATEGORY_ORDER = ["Killed", "WWII", "Served"];
                 const CATEGORY_LABEL = {
-                    Killed: "Killed in Action",
-                    WWII: "WWII",
+                    Killed: "The First World War",
+                    WWII: "The Second World War",
                     Served: "Served & Returned",
                 };
                 // Categories shown as detailed cards with an accent heading (the fallen).
@@ -2211,8 +2218,12 @@
                         const sorted = sortRecords(grouped[cat]);
                         const useCards = CARD_CATEGORIES.has(cat);
                         const heading = CATEGORY_LABEL[cat] || cat;
+                        const eyebrow = useCards
+                            ? `<div class="group-eyebrow">Killed in Action</div>`
+                            : "";
                         html += `
         <section class="group ${useCards ? "killed" : ""}">
+          ${eyebrow}
           <div class="group-head">
             <h3>${heading}</h3>
             <span class="count-badge">${sorted.length}${activeCategory === "All" && !q ? "" : ` of ${COUNTS[cat]}`}</span>
