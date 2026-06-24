@@ -1,0 +1,24 @@
+{
+    "name": "Kirby Misperton War Memorial",
+    "short_name": "War Memorial",
+    "description": "The Kirby Misperton War Memorial at St Laurence's Church, North Yorkshire, remembering those who served and gave their lives in the First and Second World Wars.",
+    "lang": "en-GB",
+    "start_url": "/",
+    "scope": "/",
+    "display": "browser",
+    "background_color": "#f4ede0",
+    "theme_color": "#7a1f1f",
+    "icons": [
+        {
+            "src": "apple-touch-icon.png",
+            "sizes": "180x180",
+            "type": "image/png"
+        },
+        {
+            "src": "logo.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

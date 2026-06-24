@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kirby-misperton.lestweforget.org.uk/sitemap.xml

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,6 +22,8 @@
             rel="icon"
             href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='14' y='4' width='4' height='24' fill='%23111111'/%3E%3Crect x='8' y='10' width='16' height='4' fill='%23111111'/%3E%3C/svg%3E"
         />
+        <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+        <link rel="manifest" href="site.webmanifest" />
 
         <!-- ===== Open Graph ===== -->
         <meta property="og:type" content="website" />
@@ -299,7 +301,6 @@
                 letter-spacing: 0.18em;
                 text-transform: uppercase;
                 color: var(--ink-soft);
-                opacity: 0.75;
             }
 
             /* ===== Intro / preface ===== */
@@ -372,6 +373,13 @@
                 border-color: var(--accent-soft);
                 background: #fffdf6;
             }
+            .search input:focus-visible {
+                outline: none;
+                border-color: var(--accent);
+                box-shadow:
+                    var(--shadow),
+                    0 0 0 3px rgba(122, 31, 31, 0.18);
+            }
             .search svg {
                 position: absolute;
                 left: 16px;
@@ -441,7 +449,7 @@
                 height: 1px;
                 background: var(--rule-soft);
             }
-            .group-head h2 {
+            .group-head h3 {
                 margin: 0;
                 font-family: "Cormorant Garamond", serif;
                 font-weight: 600;
@@ -450,7 +458,7 @@
                 text-transform: uppercase;
                 color: var(--ink);
             }
-            .group.killed .group-head h2 {
+            .group.killed .group-head h3 {
                 color: var(--accent);
             }
             .group-head .count-badge {
@@ -584,8 +592,27 @@
                 font-size: 0.9rem;
                 color: var(--ink-soft);
             }
-            .roll .entry.has-notes {
+            /* toggle button wrapping name + rank for keyboard-accessible expand */
+            .roll .entry-toggle {
+                appearance: none;
+                -webkit-appearance: none;
+                background: none;
+                border: none;
+                margin: 0;
+                padding: 0;
+                font: inherit;
+                color: inherit;
                 cursor: pointer;
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                width: 100%;
+                text-align: left;
+            }
+            .roll .entry-toggle:focus-visible {
+                outline: 2px solid var(--accent);
+                outline-offset: 3px;
+                border-radius: 2px;
             }
             .roll .entry.has-notes .name::after {
                 content: "  ·  more";
@@ -658,6 +685,30 @@
             @media (prefers-reduced-motion: reduce) {
                 * {
                     transition: none !important;
+                }
+            }
+            @media print {
+                body {
+                    background: #fff;
+                    color: #000;
+                }
+                body::before {
+                    display: none;
+                }
+                .skip-link,
+                .controls {
+                    display: none !important;
+                }
+                .card,
+                .roll {
+                    box-shadow: none;
+                }
+                /* show every entry's detail and drop the "more" affordance */
+                .roll .entry .notes {
+                    display: block !important;
+                }
+                .roll .entry.has-notes .name::after {
+                    content: "" !important;
                 }
             }
         </style>
@@ -742,7 +793,7 @@
                 </p>
             </section>
 
-            <div class="controls" role="search">
+            <search class="controls">
                 <label class="search">
                     <svg
                         viewBox="0 0 24 24"
@@ -751,6 +802,8 @@
                         stroke-width="2"
                         stroke-linecap="round"
                         stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
                     >
                         <circle cx="11" cy="11" r="7" />
                         <path d="m20 20-3.5-3.5" />
@@ -763,7 +816,12 @@
                         aria-label="Search the memorial"
                     />
                 </label>
-                <div class="filters" id="filters" role="tablist"></div>
+                <div
+                    class="filters"
+                    id="filters"
+                    role="group"
+                    aria-label="Filter names by category"
+                ></div>
                 <div
                     class="meta"
                     id="meta"
@@ -771,7 +829,7 @@
                     aria-live="polite"
                     aria-atomic="true"
                 ></div>
-            </div>
+            </search>
 
             <h2 class="visually-hidden">Roll of honour</h2>
             <main id="results" tabindex="-1" aria-label="Roll of honour"></main>
@@ -791,6 +849,10 @@
                     <img
                         src="TNLHF_Acknowledgement_Stamp.png"
                         alt="Made possible with Heritage Fund — thanks to National Lottery players"
+                        width="1668"
+                        height="1668"
+                        loading="lazy"
+                        decoding="async"
                     />
                 </div>
             </footer>
@@ -1918,6 +1980,10 @@
                         btn.className =
                             "chip" + (c === activeCategory ? " active" : "");
                         btn.type = "button";
+                        btn.setAttribute(
+                            "aria-pressed",
+                            c === activeCategory ? "true" : "false",
+                        );
                         btn.dataset.cat = c;
                         const label =
                             c === "All" ? "All Names" : CATEGORY_LABEL[c] || c;
@@ -2002,7 +2068,7 @@
                         notesBlock = `<div class="notes">${highlight(r.notes, q)}</div>`;
                     }
                     const portrait = r.photo
-                        ? `<div class="portrait"><img src="${encodeURI(r.photo)}" alt="Portrait of ${escHTML(r.display)}" loading="lazy"/></div>`
+                        ? `<div class="portrait"><img src="${encodeURI(r.photo)}" alt="Portrait of ${escHTML(r.display)}" width="132" height="168" loading="lazy" decoding="async"/></div>`
                         : "";
                     return `
       <article class="card${r.photo ? " has-portrait" : ""}" data-id="${r.id}">
@@ -2034,11 +2100,25 @@
                     ]
                         .filter(Boolean)
                         .join("");
+                    const nameLine = `<span class="name">${highlight(r.display, q)}</span>`;
+                    const rankLine = r.rank
+                        ? `<span class="rank">${highlight(r.rank, q)}</span>`
+                        : "";
+                    if (!hasNotes) {
+                        return `
+      <div class="entry" data-id="${r.id}">
+        ${nameLine}
+        ${rankLine}
+      </div>`;
+                    }
+                    const notesId = `notes-${r.id}`;
                     return `
-      <div class="entry${hasNotes ? " has-notes" : ""}" data-id="${r.id}">
-        <span class="name">${highlight(r.display, q)}</span>
-        ${r.rank ? `<span class="rank">${highlight(r.rank, q)}</span>` : ""}
-        ${hasNotes ? `<div class="notes">${detail}</div>` : ""}
+      <div class="entry has-notes" data-id="${r.id}">
+        <button class="entry-toggle" type="button" aria-expanded="false" aria-controls="${notesId}">
+          ${nameLine}
+          ${rankLine}
+        </button>
+        <div class="notes" id="${notesId}">${detail}</div>
       </div>`;
                 }
 
@@ -2095,7 +2175,7 @@
                         html += `
         <section class="group ${isKilled ? "killed" : ""}">
           <div class="group-head">
-            <h2>${heading}</h2>
+            <h3>${heading}</h3>
             <span class="count-badge">${sorted.length}${activeCategory === "All" && !q ? "" : ` of ${COUNTS[cat]}`}</span>
             <span class="line"></span>
           </div>
@@ -2108,13 +2188,18 @@
                     });
                     resultsEl.innerHTML = html;
 
-                    // Wire expandable roll entries
+                    // Wire expandable roll entries (keyboard-accessible buttons)
                     resultsEl
-                        .querySelectorAll(".roll .entry.has-notes")
-                        .forEach((el) => {
-                            el.addEventListener("click", () =>
-                                el.classList.toggle("open"),
-                            );
+                        .querySelectorAll(".roll .entry.has-notes .entry-toggle")
+                        .forEach((btn) => {
+                            btn.addEventListener("click", () => {
+                                const entry = btn.closest(".entry");
+                                const open = entry.classList.toggle("open");
+                                btn.setAttribute(
+                                    "aria-expanded",
+                                    open ? "true" : "false",
+                                );
+                            });
                         });
                 }
 
