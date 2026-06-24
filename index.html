@@ -1831,6 +1831,42 @@
                     "date": null,
                     "burial": null,
                     "notes": "A nurse, and one of only two women named on the memorial. It was uncommon at the time for women's wartime service to be recognised on a war memorial."
+                },
+                {
+                    "category": "WWII",
+                    "name": "Nichols, Alfred",
+                    "rank": "Leading Aircraftsman",
+                    "regiment": "Royal Air Force Volunteer Reserve",
+                    "date": "1944-09-12T00:00:00",
+                    "burial": "SINGAPORE MEMORIAL",
+                    "notes": "Died aged 24. Originally of Great Barugh, Malton, Yorkshire."
+                },
+                {
+                    "category": "WWII",
+                    "name": "Jude, Herbert",
+                    "rank": "Able Seaman",
+                    "regiment": "H.M.S. Kandahar, Royal Navy",
+                    "date": "1941-12-20T00:00:00",
+                    "burial": "PLYMOUTH NAVAL MEMORIAL",
+                    "notes": "Died aged 23. Son of George and Marie Jude, of Great Barugh, Yorkshire. HMS Kandahar struck a mine off the coast of Tripoli while attempting to assist HMS Neptune, which had been left immobilised. Of Neptune's crew of 767, only one man survived, and he was interned in an Italian prisoner-of-war camp. HMS Jaguar, commanded by Lt Cdr Tyrwhitt, disobeyed orders to abandon the search for Kandahar after 0300. He located the destroyer at 0420 and stayed alongside until 0620 to help rescue her crew, despite the growing danger of daylight and their nearness to the Italian coast. With Kandahar beyond saving, and to prevent her capture by the enemy, HMS Jaguar scuttled her (to destroy on purpose). Seventy-three of Kandahar's crew lost their lives and 163 survived; Herbert Jude was not among them."
+                },
+                {
+                    "category": "WWII",
+                    "name": "Marshall, Joseph",
+                    "rank": "Sergeant",
+                    "regiment": "9 Sqn., Royal Air Force Volunteer Reserve",
+                    "date": "1944-05-22T00:00:00",
+                    "burial": "RUNNYMEDE MEMORIAL",
+                    "notes": "Died aged 24. Husband of Maleta Violet Marshall, of Little Barugh, Malton, Yorkshire."
+                },
+                {
+                    "category": "WWII",
+                    "name": "Fairweather, Robert",
+                    "rank": "Lance Corporal",
+                    "regiment": "Grenadier Guards, 5th Bn.",
+                    "date": "1944-10-02T00:00:00",
+                    "burial": "CASTIGLIONE SOUTH AFRICAN CEMETERY, Italy",
+                    "notes": "Died aged 26. Service number 2617457. Also commemorated in Salton churchyard."
                 }
             ]
         </script>
@@ -1841,11 +1877,14 @@
                 );
 
                 // "On Sea" and "Nurses" are folded into "Served" so they appear together on the roll.
-                const CATEGORY_ORDER = ["Killed", "Served"];
+                const CATEGORY_ORDER = ["Killed", "WWII", "Served"];
                 const CATEGORY_LABEL = {
                     Killed: "Killed in Action",
+                    WWII: "WWII",
                     Served: "Served & Returned",
                 };
+                // Categories shown as detailed cards with an accent heading (the fallen).
+                const CARD_CATEGORIES = new Set(["Killed", "WWII"]);
                 const CATEGORY_REMAP = { "On Sea": "Served", Nurses: "Served" };
 
                 // Photographs of the fallen. Keys match the spreadsheet "Name" exactly.
@@ -2170,17 +2209,17 @@
                     let html = "";
                     cats.forEach((cat) => {
                         const sorted = sortRecords(grouped[cat]);
-                        const isKilled = cat === "Killed";
+                        const useCards = CARD_CATEGORIES.has(cat);
                         const heading = CATEGORY_LABEL[cat] || cat;
                         html += `
-        <section class="group ${isKilled ? "killed" : ""}">
+        <section class="group ${useCards ? "killed" : ""}">
           <div class="group-head">
             <h3>${heading}</h3>
             <span class="count-badge">${sorted.length}${activeCategory === "All" && !q ? "" : ` of ${COUNTS[cat]}`}</span>
             <span class="line"></span>
           </div>
           ${
-              isKilled
+              useCards
                   ? `<div class="killed-grid">${sorted.map((r) => renderKilledCard(r, q)).join("")}</div>`
                   : `<div class="roll">${sorted.map((r) => renderRollEntry(r, q)).join("")}</div>`
           }
